@@ -82,3 +82,52 @@ GerenciamentoBiblioteca/
 - **JDBC:** integração e comunicação entre Java e MySQL.
 - **MySQL:** sistema gerenciador de banco de dados.
 - **IntelliJ IDEA:** ambiente de desenvolvimento utilizado.
+
+## Estrutura do banco de dados
+
+Tabela Books
+```
+CREATE TABLE books (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    isbn VARCHAR(20) NOT NULL UNIQUE,
+    category VARCHAR(50) NOT NULL,
+    publication_year INT NOT NULL,
+    total_copies INT NOT NULL DEFAULT 0,
+    available_copies INT NOT NULL DEFAULT 0,
+    active BOOLEAN NOT NULL DEFAULT TRUE
+);
+```
+
+Tabela Readers
+```
+CREATE TABLE readers (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    registration_date DATE NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE
+);
+```
+
+Tabela Loans
+```
+CREATE TABLE loans (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    reader_id BIGINT NOT NULL,
+    book_id BIGINT NOT NULL,
+    loan_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    return_date DATE,
+
+    CONSTRAINT fk_loan_reader
+        FOREIGN KEY (reader_id)
+        REFERENCES readers(id),
+
+    CONSTRAINT fk_loan_book
+        FOREIGN KEY (book_id)
+        REFERENCES books(id)
+);
+```
