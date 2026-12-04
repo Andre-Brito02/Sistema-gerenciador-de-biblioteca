@@ -62,7 +62,7 @@ public class Program {
 
                                     if(!livro.getSituacao()){
                                         livroService.ativar(id);
-                                        IO.println("Status do livro com id %d alterado para ativo.".formatted(id));
+                                        IO.println("===== Status do livro com id %d alterado para ativo! =====".formatted(id));
                                         livros = livroService.listarTodos();
                                     }else{
                                         IO.println("===== O livro já se encontra ativo =====");
@@ -112,7 +112,7 @@ public class Program {
 
                     case 2 -> {
                         menuOpcoesLivroELeitor();
-                        int segundaOpcao = Integer.parseInt(IO.readln("\nDigite uma opção: "));
+                        int segundaOpcao = Integer.parseInt(IO.readln("Digite uma opção: "));
                         switch (segundaOpcao){
                             case 1 -> {
                                 Leitor novoLeitor = cadastrarLeitor();
@@ -251,14 +251,14 @@ public class Program {
     }
 
     public static Leitor cadastrarLeitor(){
-        String nome = IO.readln("Informe o nome do leitor: ");
+        String nome = IO.readln("\nInforme o nome do leitor: ");
         String email = IO.readln("Informe o email do leitor: ");
         String telefone = IO.readln("Informe o telefone do leitor: ");
         return  new Leitor(null, nome, email, telefone);
     }
 
     public static Livro cadastrarLivro(){
-        String titulo = IO.readln("Informe o título do livro: ");
+        String titulo = IO.readln("\nInforme o título do livro: ");
         String autor = IO.readln("Informe o autor do livro: ");
         String codigoISBN = IO.readln("Informe o código ISBN do livro: ");
         String categoria = IO.readln("Informe a categoria do livro: ");
